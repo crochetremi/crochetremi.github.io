@@ -10,8 +10,8 @@
 
 /* ===== Mode carrousel (boucle infinie 100 % GPU) ===== */
 .carousel {
-  --slide-w: min(82vw, 21rem);
-  --slide-gap: var(--space-lg);
+  --slide-w: min(84vw, 22rem);
+  --slide-gap: 1.5rem;
   position: relative;
   width: 100%;
   outline: none;
@@ -20,13 +20,15 @@
 
 @media (min-width: 768px) {
   .carousel {
-    --slide-w: 22.5rem;
+    --slide-w: 23.5rem;
+    --slide-gap: 1.75rem;
   }
 }
 
 @media (min-width: 1200px) {
   .carousel {
-    --slide-w: 23.5rem;
+    --slide-w: 25rem;
+    --slide-gap: 1.75rem;
   }
 }
 
@@ -42,19 +44,18 @@
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 8%,
-    #000 92%,
+    #000 3%,
+    #000 97%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 8%,
-    #000 92%,
+    #000 3%,
+    #000 97%,
     transparent 100%
   );
 }
-
 .carousel__track {
   position: relative;
   box-sizing: content-box;
