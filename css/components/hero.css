@@ -41,6 +41,8 @@
 
 .hero__title {
   font-size: clamp(2rem, 3.2vw, var(--text-3xl));
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--hero-text);
   line-height: 1.1;
 }

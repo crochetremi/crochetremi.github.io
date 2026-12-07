@@ -1,14 +1,4 @@
-:root {
-  --glass-blur: 16px;
-  --glass-saturate: 180%;
-  --surface-glass: rgba(255, 255, 255, 0.03);
-  --surface-glass-fallback: rgba(24, 32, 56, 0.92);
-  --glass-border: rgba(255, 255, 255, 0.10);
-  --glass-highlight: rgba(255, 255, 255, 0.40);
-  --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
-}
-
-/* Effet Liquid Glass (macOS) avec fallback pour navigateurs sans backdrop-filter */
+/* Effet Liquid Glass avec fallback pour navigateurs sans backdrop-filter */
 .glass-panel,
 .glass-card,
 .glass-pill {
@@ -16,11 +6,7 @@
   border: 1px solid var(--glass-border);
   box-shadow:
     var(--glass-shadow),
-    /* reflets spéculaires aux coins opposés : l'effet "liquide" */
-    inset 2px 2px 1px -1px var(--glass-highlight),
-    inset -2px -2px 1px -1px rgba(255, 255, 255, 0.22),
-    /* épaisseur du verre : halo intérieur doux */
-    inset 0 0 18px rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 var(--glass-highlight);
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -39,26 +25,27 @@
 
 .glass-card {
   border-radius: var(--radius-lg);
-  transition: transform var(--duration-normal) var(--ease-smooth),
-              border-color var(--duration-normal) var(--ease-smooth),
-              box-shadow var(--duration-normal) var(--ease-smooth);
+  transition:
+    transform var(--duration-normal) var(--ease-smooth),
+    border-color var(--duration-normal) var(--ease-smooth),
+    box-shadow var(--duration-normal) var(--ease-smooth);
 }
 
 .glass-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: var(--glass-border-hover);
 }
 
 .glass-pill {
   border-radius: var(--radius-full);
-  transition: background-color var(--duration-fast) var(--ease-smooth),
-              border-color var(--duration-fast) var(--ease-smooth),
-              transform var(--duration-fast) var(--ease-smooth);
+  transition:
+    background-color var(--duration-fast) var(--ease-smooth),
+    border-color var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth),
+    transform var(--duration-fast) var(--ease-smooth);
 }
 
-/* Hover uniquement sur les éléments cliquables : la barre du haut n'est pas concernée */
 a.glass-pill:hover,
 button.glass-pill:hover {
-  background-color: rgba(255, 255, 255, 0.10);
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: var(--glass-border-hover);
 }
