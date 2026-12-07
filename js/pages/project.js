@@ -15,6 +15,10 @@ function escapeHTML(str = '') {
     .replaceAll("'", '&#039;');
 }
 
+function formatNum(index) {
+  return String(index + 1).padStart(2, '0');
+}
+
 function renderParagraphs(paragraphs) {
   if (!paragraphs) return '';
   const list = Array.isArray(paragraphs)
@@ -28,90 +32,44 @@ function renderParagraphs(paragraphs) {
     .join('');
 }
 
-function renderArticleBody(project) {
-  // Format libre façon Markdown
+function getNormalizedSections(project) {
+  let sections = [];
+
   if (Array.isArray(project.sections) && project.sections.length > 0) {
-    return project.sections
-      .map((sec) => {
-        const listHTML =
-          Array.isArray(sec.list) && sec.list.length > 0
-            ? `<ul>${sec.list.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`
-            : '';
-
-        const calloutHTML = sec.callout
-          ? `<blockquote>${escapeHTML(sec.callout)}</blockquote>`
-          : '';
-
-        const figureHTML = sec.image
-          ? `<figure>
-              <img src="${escapeHTML(sec.image)}" alt="${escapeHTML(sec.imageAlt || sec.caption || project.title)}" loading="lazy">
-              ${sec.caption ? `<figcaption>${escapeHTML(sec.caption)}</figcaption>` : ''}
-            </figure>`
-          : '';
-
-        return `
-          <section class="project-md__section">
-            ${sec.title ? `<h2>${escapeHTML(sec.title)}</h2>` : ''}
-            ${renderParagraphs(sec.paragraphs)}
-            ${listHTML}
-            ${calloutHTML}
-            ${figureHTML}
-          </section>
-        `;
-      })
-      .join('');
+    sections = [...project.sections];
+  } else {
+    if (project.context) {
+      sections.push({
+        title: 'Contexte & enjeux',
+        paragraphs: project.context,
+      });
+    }
+    if (Array.isArray(project.objectives) && project.objectives.length > 0) {
+      sections.push({
+        title: 'Objectifs',
+        list: project.objectives,
+      });
+    }
+    if (Array.isArray(project.details) && project.details.length > 0) {
+      sections.push({
+        title: 'Mise en œuvre technique',
+        list: project.details,
+      });
+    }
   }
 
-  // Rétrocompatibilité avec context / objectives / details
-  const blocks = [];
-
-  if (project.context) {
-    blocks.push(`
-      <section class="project-md__section">
-        <h2>Contexte & Enjeux</h2>
-        ${renderParagraphs(project.context)}
-      </section>
-    `);
+  if (Array.isArray(project.gallery) && project.gallery.length > 0) {
+    sections.push({
+      title: 'Captures & schémas',
+      gallery: project.gallery,
+    });
   }
 
-  if (Array.isArray(project.objectives) && project.objectives.length > 0) {
-    blocks.push(`
-      <section class="project-md__section">
-        <h2>Objectifs</h2>
-        <ul>${project.objectives.map((obj) => `<li>${escapeHTML(obj)}</li>`).join('')}</ul>
-      </section>
-    `);
-  }
-
-  if (Array.isArray(project.details) && project.details.length > 0) {
-    blocks.push(`
-      <section class="project-md__section">
-        <h2>Réalisations techniques</h2>
-        <ul>${project.details.map((step) => `<li>${escapeHTML(step)}</li>`).join('')}</ul>
-      </section>
-    `);
-  }
-
-  return blocks.join('');
-}
-
-function renderGallery(gallery = []) {
-  if (!Array.isArray(gallery) || gallery.length === 0) return '';
-
-  return `
-    <section class="project-md__section">
-      <h2>Captures & schémas</h2>
-      ${gallery
-        .map(
-          (item) => `
-          <figure>
-            <img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.alt || item.caption || '')}" loading="lazy">
-            ${item.caption ? `<figcaption>${escapeHTML(item.caption)}</figcaption>` : ''}
-          </figure>`
-        )
-        .join('')}
-    </section>
-  `;
+  return sections.map((sec, i) => ({
+    ...sec,
+    anchor: `section-${formatNum(i)}`,
+    num: formatNum(i),
+  }));
 }
 
 function renderHeaderActions(project) {
@@ -123,13 +81,13 @@ function renderHeaderActions(project) {
   const docsHTML = docs
     .map(
       (doc) => `
-      <a href="${escapeHTML(doc.url)}" class="btn-primary" download>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <a href="${escapeHTML(doc.url)}" class="btn-primary project-hero__btn" download>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
-        ${escapeHTML(doc.label || 'Télécharger le PDF')}
+        <span>${escapeHTML(doc.label || 'Télécharger le PDF')}</span>
       </a>`
     )
     .join('');
@@ -137,17 +95,18 @@ function renderHeaderActions(project) {
   const linksHTML = links
     .map(
       (item) => `
-      <a href="${escapeHTML(item.url)}" class="project-header__ext-link" target="_blank" rel="noopener noreferrer">
-        ${escapeHTML(item.label)} ↗
+      <a href="${escapeHTML(item.url)}" class="project-hero__ext" target="_blank" rel="noopener noreferrer">
+        <span>${escapeHTML(item.label)}</span>
+        <span aria-hidden="true">↗</span>
       </a>`
     )
     .join('');
 
-  return `<div class="project-header__actions">${docsHTML}${linksHTML}</div>`;
+  return `<div class="project-hero__actions">${docsHTML}${linksHTML}</div>`;
 }
 
 function renderHeaderMeta(project) {
-  const items = [
+  const facts = [
     { label: 'Catégorie', value: project.category },
     { label: 'Date', value: project.displayDate },
     ...(project.organization ? [{ label: 'Structure', value: project.organization }] : []),
@@ -155,26 +114,159 @@ function renderHeaderMeta(project) {
     ...(project.duration ? [{ label: 'Durée', value: project.duration }] : []),
   ];
 
-  const metaItemsHTML = items
+  const factsHTML = facts
     .map(
-      (item) => `
-      <div class="project-meta__item">
-        <span class="project-meta__label">${escapeHTML(item.label)} :</span>
-        <span class="project-meta__value">${escapeHTML(item.value)}</span>
+      (f) => `
+      <div class="project-hero__fact">
+        <span class="project-hero__fact-label">${escapeHTML(f.label)}</span>
+        <span class="project-hero__fact-value">${escapeHTML(f.value)}</span>
       </div>`
     )
     .join('');
 
   const tagsHTML =
     Array.isArray(project.tags) && project.tags.length > 0
-      ? `<p class="project-meta__tags">${project.tags.map((t) => escapeHTML(t)).join(' · ')}</p>`
+      ? `<div class="project-hero__stack" aria-label="Technologies utilisées">
+           ${project.tags.map((t) => `<span class="project-hero__tech">${escapeHTML(t)}</span>`).join('')}
+         </div>`
       : '';
 
   return `
-    <div class="project-header__meta">
-      <div class="project-meta__list">${metaItemsHTML}</div>
+    <div class="project-hero__meta">
+      <div class="project-hero__facts">${factsHTML}</div>
       ${tagsHTML}
     </div>
+  `;
+}
+
+function renderSummary(summary) {
+  if (!summary || (!summary.before && !summary.after)) return '';
+
+  return `
+    <section class="project-summary glass-panel" aria-label="Enjeu et résultat">
+      ${summary.before ? `
+        <div class="project-summary__col">
+          <p class="project-summary__label">
+            <span class="project-summary__dot" aria-hidden="true"></span>
+            ${escapeHTML(summary.beforeTitle || 'Situation de départ')}
+          </p>
+          <p class="project-summary__text">${escapeHTML(summary.before)}</p>
+        </div>
+      ` : ''}
+      ${summary.after ? `
+        <div class="project-summary__col project-summary__col--after">
+          <p class="project-summary__label">
+            <span class="project-summary__dot project-summary__dot--accent" aria-hidden="true"></span>
+            ${escapeHTML(summary.afterTitle || 'Solution déployée')}
+          </p>
+          <p class="project-summary__text">${escapeHTML(summary.after)}</p>
+        </div>
+      ` : ''}
+    </section>
+  `;
+}
+
+function renderTOC(sections) {
+  if (sections.length < 2) return '';
+
+  return `
+    <aside class="project-toc" aria-label="Sommaire du projet">
+      <p class="project-toc__heading">Sommaire</p>
+      <ol class="project-toc__list">
+        ${sections
+          .map(
+            (sec, i) => `
+            <li>
+              <a href="#${sec.anchor}"
+                 class="project-toc__link${i === 0 ? ' is-active' : ''}"
+                 data-toc-target="${sec.anchor}">
+                <span class="project-toc__num">${sec.num}</span>
+                <span class="project-toc__label">${escapeHTML(sec.title || `Partie ${sec.num}`)}</span>
+              </a>
+            </li>`
+          )
+          .join('')}
+      </ol>
+    </aside>
+  `;
+}
+
+function renderCallout(callout) {
+  if (!callout) return '';
+  if (typeof callout === 'string') {
+    return `<blockquote class="project-callout"><p>${escapeHTML(callout)}</p></blockquote>`;
+  }
+  return `
+    <blockquote class="project-callout">
+      ${callout.title ? `<p class="project-callout__title">${escapeHTML(callout.title)}</p>` : ''}
+      <p>${escapeHTML(callout.text || '')}</p>
+    </blockquote>
+  `;
+}
+
+function renderSteps(steps) {
+  if (!Array.isArray(steps) || steps.length === 0) return '';
+
+  return `
+    <ol class="project-steps">
+      ${steps
+        .map(
+          (step) => `
+          <li class="project-steps__item">
+            <h3 class="project-steps__title">${escapeHTML(step.title)}</h3>
+            <p class="project-steps__text">${escapeHTML(step.text)}</p>
+          </li>`
+        )
+        .join('')}
+    </ol>
+  `;
+}
+
+function renderSection(sec, projectTitle) {
+  const listHTML =
+    Array.isArray(sec.list) && sec.list.length > 0
+      ? `<ul class="project-section__list">
+           ${sec.list.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}
+         </ul>`
+      : '';
+
+  const figureHTML = sec.image
+    ? `<figure class="project-figure">
+         <img src="${escapeHTML(sec.image)}" alt="${escapeHTML(sec.imageAlt || sec.caption || projectTitle)}" loading="lazy">
+         ${sec.caption ? `<figcaption>${escapeHTML(sec.caption)}</figcaption>` : ''}
+       </figure>`
+    : '';
+
+  const galleryHTML =
+    Array.isArray(sec.gallery) && sec.gallery.length > 0
+      ? `<div class="project-gallery">
+           ${sec.gallery
+             .map(
+               (img) => `
+               <figure class="project-figure">
+                 <img src="${escapeHTML(img.src)}" alt="${escapeHTML(img.alt || img.caption || projectTitle)}" loading="lazy">
+                 ${img.caption ? `<figcaption>${escapeHTML(img.caption)}</figcaption>` : ''}
+               </figure>`
+             )
+             .join('')}
+         </div>`
+      : '';
+
+  return `
+    <section class="project-section" id="${sec.anchor}">
+      <header class="project-section__head">
+        <span class="project-section__num" aria-hidden="true">${sec.num}</span>
+        <h2>${escapeHTML(sec.title || `Partie ${sec.num}`)}</h2>
+      </header>
+      <div class="project-section__prose">
+        ${renderParagraphs(sec.paragraphs)}
+        ${listHTML}
+      </div>
+      ${renderSteps(sec.steps)}
+      ${renderCallout(sec.callout)}
+      ${figureHTML}
+      ${galleryHTML}
+    </section>
   `;
 }
 
@@ -196,6 +288,46 @@ function renderPagination(currentIndex) {
       </a>
     </nav>
   `;
+}
+
+function setupScrollSpy(container) {
+  const links = [...container.querySelectorAll('.project-toc__link')];
+  if (links.length === 0) return;
+
+  const sectionEls = links
+    .map((link) => document.getElementById(link.dataset.tocTarget))
+    .filter(Boolean);
+
+  const setActive = (id) => {
+    links.forEach((link) => {
+      const active = link.dataset.tocTarget === id;
+      link.classList.toggle('is-active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => setActive(link.dataset.tocTarget));
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+      if (visible.length > 0) {
+        setActive(visible[0].target.id);
+      }
+    },
+    { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
+  );
+
+  sectionEls.forEach((el) => observer.observe(el));
 }
 
 function renderProjectDetail() {
@@ -223,30 +355,49 @@ function renderProjectDetail() {
   }
 
   document.title = `${project.title} — Rémi Crochet`;
+  const sections = getNormalizedSections(project);
+  const hasTOC = sections.length >= 2;
 
   container.innerHTML = `
     <nav class="project-breadcrumb" aria-label="Fil d'Ariane">
       <a href="./index.html" class="project-back-link">← Retour aux projets</a>
     </nav>
 
-    <header class="project-header glass-panel">
-      <div class="project-header__top">
-        <div class="project-header__info">
-          <h1 class="project-header__title">${escapeHTML(project.title)}</h1>
-          <p class="project-header__lead">${escapeHTML(project.lead || project.description)}</p>
+    <header class="project-hero glass-panel">
+      <div class="project-hero__top">
+        <div class="project-hero__media">
+          <img src="${escapeHTML(project.image)}"
+               alt="${escapeHTML(project.imageAlt || project.title)}"
+               class="project-hero__img">
         </div>
+
+        <div class="project-hero__info">
+          <h1 class="project-hero__title">${escapeHTML(project.title)}</h1>
+          <p class="project-hero__lead">${escapeHTML(project.lead || project.description)}</p>
+        </div>
+
         ${renderHeaderActions(project)}
       </div>
+
       ${renderHeaderMeta(project)}
     </header>
 
-    <article class="project-md glass-panel">
-      ${renderArticleBody(project)}
-      ${renderGallery(project.gallery)}
-    </article>
+    ${renderSummary(project.summary)}
+
+    <div class="project-body${hasTOC ? '' : ' project-body--single'}">
+      ${renderTOC(sections)}
+
+      <article class="project-article glass-panel">
+        ${sections.map((sec) => renderSection(sec, project.title)).join('')}
+      </article>
+    </div>
 
     ${renderPagination(currentIndex)}
   `;
+
+  if (hasTOC) {
+    setupScrollSpy(container);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', renderProjectDetail);

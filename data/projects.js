@@ -10,12 +10,14 @@ export const projectsData = [
     imageAlt: "Logo Zabbix",
     description: "Pilotage de la migration complète de PRTG vers Zabbix 8 avec synchronisation dynamique de l'inventaire.",
     link: "./project.html?id=supervision-zabbix-netbox",
-    linkLabel: "Détails sur demande",
+    linkLabel: "Voir le projet",
 
-    // Infos centralisées dans l'en-tête :
     organization: "Hochland France",
     role: "Alternant SysAdmin",
     duration: "En cours",
+    lead: "Remplacement complet d'une supervision PRTG vieillissante par Zabbix 8, piloté automatiquement depuis NetBox pour supprimer la double saisie et fiabiliser l'exploitation.",
+
+    // Exemple de bouton PDF (à adapter ou à déplacer sur ton projet de stage) :
     documents: [
       {
         label: "Télécharger le rapport (PDF)",
@@ -23,55 +25,68 @@ export const projectsData = [
       }
     ],
 
-    // Récit libre façon Markdown :
+    summary: {
+      beforeTitle: "Situation de départ",
+      before: "Supervision PRTG maintenue manuellement : chaque ajout, remplacement ou changement d'adresse IP devait être reporté à la main, générant des dérives d'inventaire et des alertes peu exploitables.",
+      afterTitle: "Architecture cible",
+      after: "Zabbix 8 alimenté dynamiquement par NetBox comme Source of Truth via Python, avec des templates standardisés par famille d'équipements et une remontée d'alertes hiérarchisée."
+    },
+
     sections: [
       {
-        title: "Contexte et limites de l'existant",
+        title: "Le constat terrain",
         paragraphs: `
-          Premier paragraphe qui explique la situation initiale sur le site, le parc supervisé et pourquoi PRTG atteignait ses limites.
+          Dans un environnement industriel où la continuité de service est critique, un outil de supervision n'est utile que s'il reflète l'état réel de l'infrastructure. Avec l'ancienne plateforme PRTG, le principal point faible n'était pas la collecte brute, mais la maintenance : chaque switch remplacé, chaque nouvelle VM ou chaque onduleur ajouté exigeait une intervention manuelle dans la supervision.
 
-          Deuxième paragraphe sur le choix de coupler Zabbix 8 avec NetBox comme source de vérité unique.
+          À force d'évolutions du parc, l'écart entre la documentation réseau et les sondes actives s'est creusé. L'objectif du projet a donc dépassé le simple changement d'outil : il fallait repenser la manière dont l'inventaire alimente la supervision.
         `
       },
       {
+        title: "Choix d'architecture",
+        paragraphs: `
+          Plutôt que de reconstruire une configuration statique à la main dans Zabbix 8, j'ai structuré le projet autour de NetBox en tant que Source of Truth (SoT) unique. Toute modification d'équipement est enregistrée à un seul endroit — dans NetBox — puis répercutée automatiquement vers Zabbix.
+
+          Ce découplage permet de garder une base de supervision propre, reproductible et homogène, quel que soit le volume d'équipements à intégrer.
+        `,
+        callout: {
+          title: "Principe directeur",
+          text: "Zéro configuration manuelle d'hôtes dans Zabbix : si un équipement est correctement qualifié dans NetBox (rôle, site, IP d'administration et tags), sa supervision est provisionnée automatiquement."
+        }
+      },
+      {
         title: "Mise en œuvre technique",
-        paragraphs: "Détail de l'architecture déployée et des automatisations mises en place :",
-        list: [
-          "Synchronisation automatique des hôtes et interfaces depuis NetBox via script Python.",
-          "Supervision SNMPv3 des switches Aruba AOS-CX, hôtes VMware ESXi et onduleurs.",
-          "Collecte matérielle des serveurs HPE iLO 6 via l'API Redfish."
-        ],
-        callout: "Résultat : toute nouvelle machine documentée dans NetBox est automatiquement supervisée sans action manuelle."
+        paragraphs: "Le déploiement a été découpé en quatre chantiers successifs afin d'assurer la transition sans perte de visibilité sur la production :",
+        steps: [
+          {
+            title: "Socle Zabbix 8 et durcissement",
+            text: "Déploiement du serveur Zabbix et de sa base de données, sécurisation des accès et mise en place des groupes d'hôtes et droits par périmètre."
+          },
+          {
+            title: "Normalisation des données dans NetBox",
+            text: "Structuration cohérente des équipements critiques (switches Aruba AOS-CX, hôtes VMware ESXi, serveurs HPE iLO 6 et onduleurs APC / Eaton) afin que les métadonnées soient directement exploitables par script."
+          },
+          {
+            title: "Synchronisation dynamique en Python",
+            text: "Développement d'une passerelle Python interrogeant l'API NetBox pour créer, mettre à jour ou décommissionner automatiquement les hôtes, interfaces, groupes et templates associés dans Zabbix."
+          },
+          {
+            title: "Standardisation des sondes et de l'alerting",
+            text: "Uniformisation des templates SNMPv3, ICMP et des appels API RESTful/Redfish (notamment sur HPE iLO 6), création de tableaux de bord d'exploitation et classement des déclencheurs par niveau de criticité."
+          }
+        ]
+      },
+      {
+        title: "Bilan et perspectives",
+        paragraphs: `
+          La bascule permet d'éliminer les tâches répétitives d'ajout d'équipements tout en garantissant que les switches, hyperviseurs, serveurs et onduleurs nouvellement mis en production sont supervisés dès leur intégration dans l'inventaire.
+
+          Cette base automatisée ouvre ensuite la porte à une supervision plus fine des services applicatifs et à l'intégration progressive de nouveaux équipements industriels sans alourdir la charge quotidienne d'administration.
+        `
       }
     ],
 
     tags: ["Zabbix 8", "NetBox", "Python", "SNMPv3", "API REST", "HPE iLO 6", "VMware ESXi"]
-  },
-  {
-    id: "lab-infra-securite",
-    title: "Conception d'un Laboratoire d'Infrastructure & Sécurité",
-    category: "Infrastructure & Réseau",
-    isoDate: "2026-07-15",
-    displayDate: "15/07/2026",
-    featured: true,
-    image: "./assets/hochland.jpg",
-    imageAlt: "Logo Hochland",
-    description: "Déploiement de A à Z d'un environnement de test isolé : réseau collapsed-core Aruba...",
-    link: "./project.html?id=lab-infra-securite",
-    linkLabel: "Détails sur demande",
-    context: "Mise en place d'une maquette représentative du réseau de production pour valider les mises à jour de firmware, la segmentation réseau et les scénarios de PRA sans risque pour la production.",
-    objectives: [
-      "Concevoir une topologie réseau collapsed-core sous Aruba AOS-CX.",
-      "Isoler les flux d'administration, de production et de test par VLAN et ACL.",
-      "Tester les procédures de bascule et de haute disponibilité."
-    ],
-    details: [
-      "Configuration des switches Aruba AOS-CX (VLANs, agrégation LACP, Spanning Tree, routage inter-VLAN).",
-      "Déploiement d'hôtes ESXi de test et intégration vCenter.",
-      "Rédaction de la documentation d'architecture et des procédures d'exploitation."
-    ],
-    tags: ["Aruba AOS-CX", "VLAN / Routing", "VMware ESXi", "Sécurité Réseau"]
-  },
+  },,
   {
     id: "migration-clients-legers-leafos",
     title: "Benchmark & Migration du Parc Clients Légers vers LeafOS",
