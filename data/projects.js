@@ -10,51 +10,38 @@ export const projectsData = [
     imageAlt: "Logo Zabbix",
     description: "Pilotage de la migration complète de PRTG vers Zabbix 8 avec synchronisation dynamique de l'inventaire.",
     link: "./project.html?id=supervision-zabbix-netbox",
-    linkLabel: "Voir le projet",
+    linkLabel: "Détails sur demande",
 
-    // Champs optionnels pour la page project.html :
+    // Infos centralisées dans l'en-tête :
     organization: "Hochland France",
     role: "Alternant SysAdmin",
     duration: "En cours",
-    lead: "Texte d'introduction plus développé affiché en haut de la page projet (sinon description est utilisé).",
-
     documents: [
       {
         label: "Télécharger le rapport (PDF)",
-        url: "./assets/docs/rapport-stage.pdf",
-        meta: "PDF • Rapport technique"
+        url: "./assets/docs/rapport-stage.pdf"
       }
     ],
 
+    // Récit libre façon Markdown :
     sections: [
       {
-        title: "Pourquoi quitter PRTG ?",
-        paragraphs: [
-          "Premier paragraphe qui raconte vraiment le contexte terrain, les limites rencontrées au quotidien, etc.",
-          "Deuxième paragraphe sur le choix de Zabbix 8 couplé à NetBox comme Source of Truth."
-        ],
-        callout: "Objectif clé : zéro saisie manuelle en double entre l'inventaire réseau et la supervision."
+        title: "Contexte et limites de l'existant",
+        paragraphs: `
+          Premier paragraphe qui explique la situation initiale sur le site, le parc supervisé et pourquoi PRTG atteignait ses limites.
+
+          Deuxième paragraphe sur le choix de coupler Zabbix 8 avec NetBox comme source de vérité unique.
+        `
       },
       {
-        title: "Architecture et synchronisation Python",
-        paragraphs: [
-          "Explication détaillée de la logique de synchronisation entre NetBox et Zabbix."
-        ],
+        title: "Mise en œuvre technique",
+        paragraphs: "Détail de l'architecture déployée et des automatisations mises en place :",
         list: [
-          "Synchronisation automatique des switches Aruba AOS-CX, hôtes ESXi et onduleurs.",
-          "Collecte matérielle HPE iLO 6 via API Redfish.",
-          "Alerting segmenté par criticité."
+          "Synchronisation automatique des hôtes et interfaces depuis NetBox via script Python.",
+          "Supervision SNMPv3 des switches Aruba AOS-CX, hôtes VMware ESXi et onduleurs.",
+          "Collecte matérielle des serveurs HPE iLO 6 via l'API Redfish."
         ],
-        image: "./assets/schema-zabbix.png",
-        caption: "Schéma global de synchronisation NetBox → Zabbix 8"
-      }
-    ],
-
-    gallery: [
-      {
-        src: "./assets/zabbix.png",
-        alt: "Dashboard Zabbix",
-        caption: "Vue globale de l'infrastructure supervisée"
+        callout: "Résultat : toute nouvelle machine documentée dans NetBox est automatiquement supervisée sans action manuelle."
       }
     ],
 
