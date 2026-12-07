@@ -86,7 +86,7 @@ export const projectsData = [
     ],
 
     tags: ["Zabbix 8", "NetBox", "Python", "SNMPv3", "API REST", "HPE iLO 6", "VMware ESXi"]
-  },,
+  },
   {
     id: "migration-clients-legers-leafos",
     title: "Benchmark & Migration du Parc Clients Légers vers LeafOS",
