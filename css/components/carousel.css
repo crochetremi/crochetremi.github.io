@@ -8,24 +8,25 @@
 @media (min-width: 960px)  { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1200px) { .projects-grid { grid-template-columns: repeat(4, 1fr); } }
 
-/* ===== Mode carrousel ===== */
+/* ===== Mode carrousel (boucle infinie 100 % GPU) ===== */
 .carousel {
-  --slide-w: min(82vw, 22rem);
+  --slide-w: min(82vw, 21rem);
   --slide-gap: var(--space-lg);
   position: relative;
   width: 100%;
   outline: none;
+  user-select: none;
 }
 
 @media (min-width: 768px) {
   .carousel {
-    --slide-w: 24rem;
+    --slide-w: 22.5rem;
   }
 }
 
 @media (min-width: 1200px) {
   .carousel {
-    --slide-w: 26rem;
+    --slide-w: 23.5rem;
   }
 }
 
@@ -35,84 +36,60 @@
   border-radius: var(--radius-lg);
 }
 
-/* Fondu discret sur les bords sans couper les cartes actives */
 .carousel__viewport {
   position: relative;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 5%,
-    #000 95%,
+    #000 8%,
+    #000 92%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 5%,
-    #000 95%,
+    #000 8%,
+    #000 92%,
     transparent 100%
   );
 }
 
 .carousel__track {
   position: relative;
-  display: flex;
-  align-items: stretch;
-  gap: var(--slide-gap);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  /* Permet à la première et à la dernière carte de se centrer exactement */
-  padding-inline: calc(50% - (var(--slide-w) / 2));
+  box-sizing: content-box;
   padding-block: var(--space-sm) var(--space-lg);
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  touch-action: pan-y;
   cursor: grab;
-  -webkit-overflow-scrolling: touch;
-}
-
-.carousel__track::-webkit-scrollbar {
-  display: none;
 }
 
 .carousel__track.is-dragging {
   cursor: grabbing;
-  scroll-snap-type: none;
-  scroll-behavior: auto;
-  user-select: none;
 }
 
-/* Tuile à largeur fixe : zéro reflow de texte pendant la transition */
+/* Largeur strictement fixe : le texte ne se recalcule jamais pendant le mouvement */
 .carousel__slide {
-  flex: 0 0 var(--slide-w);
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-  display: flex;
-  transform: scale(0.93);
-  opacity: 0.55;
-  transition:
-    transform 320ms var(--ease-smooth),
-    opacity 320ms ease;
+  position: absolute;
+  top: var(--space-sm);
+  left: 50%;
+  width: var(--slide-w);
+  margin-right: var(--slide-gap); /* utilisé pour lire le gap résolu en px */
+  transform-origin: center center;
   will-change: transform, opacity;
+  contain: layout style;
 }
 
 .carousel__slide > .project-card {
-  width: 100%;
+  height: 100%;
 }
 
-.carousel__slide.is-active {
-  transform: scale(1);
-  opacity: 1;
+/* Image légèrement plus panoramique dans le carrousel pour éviter les cartes trop hautes */
+.carousel__slide .project-card__media {
+  aspect-ratio: 16 / 9;
 }
 
-/* Cartes latérales : clic pour centrer, sans effet de saut au survol */
 .carousel__slide:not(.is-active) {
   cursor: pointer;
-}
-
-.carousel__slide:not(.is-active):hover {
-  opacity: 0.8;
 }
 
 .carousel__slide:not(.is-active) .project-card:hover {
@@ -120,10 +97,10 @@
 }
 
 .carousel__slide.is-active .project-card {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--glass-border));
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--glass-border));
 }
 
-/* ===== Barre de contrôles (compteur + pastilles + flèches) ===== */
+/* ===== Barre de contrôles ===== */
 .carousel__controls {
   display: flex;
   align-items: center;
@@ -146,10 +123,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
+  gap: 0.65rem;
 }
 
+/* Taille fixe + transform uniquement : aucun décalage des points voisins */
 .carousel__dot {
   width: 0.5rem;
   height: 0.5rem;
@@ -158,18 +135,20 @@
   border-radius: var(--radius-full);
   background-color: color-mix(in srgb, var(--text-muted) 35%, transparent);
   cursor: pointer;
+  transform: scale(1);
   transition:
-    width var(--duration-normal) var(--ease-smooth),
-    background-color var(--duration-fast) ease;
+    transform 220ms var(--ease-smooth),
+    background-color 220ms ease;
 }
 
 .carousel__dot:hover {
-  background-color: color-mix(in srgb, var(--text-muted) 65%, transparent);
+  background-color: color-mix(in srgb, var(--text-muted) 70%, transparent);
+  transform: scale(1.2);
 }
 
 .carousel__dot.is-active {
-  width: 1.5rem;
   background-color: var(--accent);
+  transform: scale(1.4);
 }
 
 .carousel__nav {
@@ -200,10 +179,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carousel__track {
-    scroll-behavior: auto;
-  }
-  .carousel__slide,
   .carousel__dot {
     transition: none;
   }

@@ -34,7 +34,7 @@ export function renderProjectsShowcase(container, projects) {
     return;
   }
 
-  // Plus de 4 projets : carrousel Scroll Snap
+  // Plus de 4 projets : carrousel circulaire infini
   container.innerHTML = `
     <div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Carrousel des projets" tabindex="0">
       <div class="carousel__viewport">
@@ -94,34 +94,41 @@ function setupCarousel(container) {
   const prevBtn = container.querySelector('#carousel-prev');
   const nextBtn = container.querySelector('#carousel-next');
   const counterEl = container.querySelector('#carousel-counter');
+  const dotsContainer = container.querySelector('.carousel__dots');
   const slides = [...track.querySelectorAll('.carousel__slide')];
-  const dots = [...container.querySelectorAll('.carousel__dot')];
+  const dots = [...dotsContainer.querySelectorAll('.carousel__dot')];
   const count = slides.length;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let activeIndex = 0;
-  let scrollRaf = null;
 
+  let slideWidth = 360;
+  let gap = 24;
+  let step = 384;
+
+  // Position continue en unités d'index
+  let pos = 0;
+  let targetPos = 0;
+  let velocity = 0;
+  let activeIndex = -1;
+  let rafId = null;
+  let lastTime = 0;
+
+  // Ressort rapide et amorti (sans rebond mou)
+  const STIFFNESS = 220;
+  const DAMPING = 28;
+
+  const mod = (n, m) => ((n % m) + m) % m;
   const formatNum = (n) => String(n).padStart(2, '0');
 
-  const getClosestIndex = () => {
-    const viewportCenter = track.scrollLeft + track.clientWidth / 2;
-    let closest = 0;
-    let minDistance = Infinity;
-
-    for (let i = 0; i < count; i++) {
-      const slideCenter = slides[i].offsetLeft + slides[i].offsetWidth / 2;
-      const dist = Math.abs(slideCenter - viewportCenter);
-      if (dist < minDistance) {
-        minDistance = dist;
-        closest = i;
-      }
-    }
-    return closest;
+  const shortestDelta = (index, currentPos) => {
+    const half = count / 2;
+    return mod(index - currentPos + half, count) - half;
   };
 
-  const setActiveUI = (index) => {
-    activeIndex = index;
+  const setActiveUI = (rawIndex) => {
+    const next = mod(rawIndex, count);
+    if (next === activeIndex) return;
+    activeIndex = next;
 
     slides.forEach((slide, i) => {
       const isActive = i === activeIndex;
@@ -142,99 +149,215 @@ function setupCarousel(container) {
     counterEl.textContent = `${formatNum(activeIndex + 1)} / ${formatNum(count)}`;
   };
 
-  const scrollToIndex = (index, instant = false) => {
-    const wrapped = ((index % count) + count) % count;
-    const slide = slides[wrapped];
-    const targetLeft = slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2;
+  // Rendu 100 % GPU : uniquement transform + opacity (aucune modification de width/height)
+  const renderFrame = () => {
+    const half = count / 2;
 
-    track.scrollTo({
-      left: targetLeft,
-      behavior: instant || prefersReducedMotion.matches ? 'auto' : 'smooth',
-    });
+    for (let i = 0; i < count; i++) {
+      const delta = shortestDelta(i, pos);
+      const absDelta = Math.abs(delta);
 
-    setActiveUI(wrapped);
+      // Courbe douce entre 1 (centre) et 0 (latérales)
+      const t = Math.max(0, 1 - absDelta);
+      const focus = t * t * (3 - 2 * t);
+
+      const x = delta * step - slideWidth * 0.5;
+      const scale = 0.91 + 0.09 * focus;
+
+      // Masque proprement la tuile au moment exact où elle bascule d'un bord à l'autre hors champ
+      const isWrapping = absDelta > half - 0.25;
+      const opacity = isWrapping ? 0 : 0.5 + 0.5 * focus;
+
+      const slide = slides[i];
+      slide.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) scale(${scale.toFixed(4)})`;
+      slide.style.opacity = opacity.toFixed(3);
+      slide.style.zIndex = absDelta < 0.5 ? '2' : '1';
+    }
   };
 
-  // Synchronisation pendant le scroll (trackpad, tactile, boutons)
-  const onScroll = () => {
-    if (scrollRaf !== null) return;
-    scrollRaf = requestAnimationFrame(() => {
-      scrollRaf = null;
-      const next = getClosestIndex();
-      if (next !== activeIndex) setActiveUI(next);
-    });
+  const stopLoop = () => {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
   };
 
-  // Boutons Précédent / Suivant
-  const onPrev = () => scrollToIndex(activeIndex - 1);
-  const onNext = () => scrollToIndex(activeIndex + 1);
+  const tick = (now) => {
+    const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.032) : 1 / 60;
+    lastTime = now;
 
-  // Pastilles de pagination
+    if (prefersReducedMotion.matches) {
+      pos = targetPos;
+      velocity = 0;
+      renderFrame();
+      stopLoop();
+      return;
+    }
+
+    const displacement = targetPos - pos;
+    const force = displacement * STIFFNESS - velocity * DAMPING;
+    velocity += force * dt;
+    pos += velocity * dt;
+
+    renderFrame();
+
+    if (Math.abs(displacement) < 0.0005 && Math.abs(velocity) < 0.0005) {
+      pos = targetPos;
+      velocity = 0;
+      renderFrame();
+      stopLoop();
+    } else {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const startLoop = () => {
+    if (rafId !== null) return;
+    lastTime = 0;
+    rafId = requestAnimationFrame(tick);
+  };
+
+  const goTo = (nextTarget) => {
+    targetPos = nextTarget;
+    setActiveUI(Math.round(targetPos));
+    startLoop();
+  };
+
+  const stepBy = (dir) => goTo(Math.round(targetPos) + dir);
+
+  // Mesure unique (init + resize) : égalise la hauteur sans jamais toucher à la largeur
+  const measureLayout = () => {
+    slides.forEach((s) => {
+      s.style.height = 'auto';
+    });
+
+    slideWidth = slides[0].offsetWidth;
+    gap = parseFloat(getComputedStyle(slides[0]).marginRight) || 24;
+    step = slideWidth + gap;
+
+    const maxHeight = Math.max(...slides.map((s) => s.offsetHeight));
+    slides.forEach((s) => {
+      s.style.height = `${maxHeight}px`;
+    });
+    track.style.height = `${maxHeight}px`;
+
+    renderFrame();
+  };
+
+  // Boutons et pastilles (toujours le chemin circulaire le plus court)
+  const onPrev = () => stepBy(-1);
+  const onNext = () => stepBy(1);
+
   const onDotsClick = (e) => {
     const dot = e.target.closest('.carousel__dot');
     if (!dot) return;
-    scrollToIndex(Number(dot.dataset.index));
+    const idx = Number(dot.dataset.index);
+    const delta = shortestDelta(idx, Math.round(targetPos));
+    goTo(Math.round(targetPos) + delta);
   };
 
-  // Navigation clavier
+  // Clavier
   const onKeyDown = (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      scrollToIndex(activeIndex - 1);
+      stepBy(-1);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      scrollToIndex(activeIndex + 1);
-    } else if (e.key === 'Home') {
-      e.preventDefault();
-      scrollToIndex(0);
-    } else if (e.key === 'End') {
-      e.preventDefault();
-      scrollToIndex(count - 1);
+      stepBy(1);
     }
   };
 
-  // Drag souris sur desktop (le tactile/trackpad reste 100 % natif)
-  let isMouseDown = false;
+  // Trackpad horizontal 1:1 avec snap doux à l'arrêt
+  let wheelSnapTimer = null;
+  const onWheel = (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
+    e.preventDefault();
+    stopLoop();
+    pos += e.deltaX / step;
+    targetPos = pos;
+    velocity = 0;
+    setActiveUI(Math.round(pos));
+    renderFrame();
+
+    clearTimeout(wheelSnapTimer);
+    wheelSnapTimer = setTimeout(() => {
+      goTo(Math.round(pos));
+    }, 90);
+  };
+
+  // Drag souris + tactile
+  let isPointerDown = false;
   let isDragging = false;
+  let pointerId = null;
   let startX = 0;
-  let startScrollLeft = 0;
+  let startY = 0;
+  let dragStartPos = 0;
+  let lastMoveX = 0;
+  let lastMoveTime = 0;
+  let dragVelocity = 0;
   let suppressNextClick = false;
 
   const onPointerDown = (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    isMouseDown = true;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isPointerDown = true;
     isDragging = false;
-    startX = e.clientX;
-    startScrollLeft = track.scrollLeft;
+    pointerId = e.pointerId;
+    startX = lastMoveX = e.clientX;
+    startY = e.clientY;
+    lastMoveTime = performance.now();
+    dragStartPos = pos;
+    dragVelocity = 0;
   };
 
   const onPointerMove = (e) => {
-    if (!isMouseDown) return;
-    const dx = e.clientX - startX;
+    if (!isPointerDown || e.pointerId !== pointerId) return;
 
-    if (!isDragging && Math.abs(dx) > 6) {
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (!isDragging) {
+      if (Math.hypot(dx, dy) < 6) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        isPointerDown = false;
+        return;
+      }
       isDragging = true;
       suppressNextClick = true;
+      stopLoop();
+      clearTimeout(wheelSnapTimer);
       track.classList.add('is-dragging');
-      track.setPointerCapture(e.pointerId);
+      track.setPointerCapture(pointerId);
     }
 
-    if (isDragging) {
-      track.scrollLeft = startScrollLeft - dx;
-    }
+    e.preventDefault();
+    const now = performance.now();
+    const dt = Math.max((now - lastMoveTime) / 1000, 0.001);
+    const instantVel = -((e.clientX - lastMoveX) / step) / dt;
+    dragVelocity = dragVelocity * 0.65 + instantVel * 0.35;
+
+    lastMoveX = e.clientX;
+    lastMoveTime = now;
+
+    pos = dragStartPos - dx / step;
+    targetPos = pos;
+    setActiveUI(Math.round(pos));
+    renderFrame();
   };
 
-  const onPointerUp = (e) => {
-    if (!isMouseDown) return;
-    isMouseDown = false;
+  const endDrag = (e) => {
+    if (!isPointerDown || e.pointerId !== pointerId) return;
+    isPointerDown = false;
 
     if (isDragging) {
       isDragging = false;
       track.classList.remove('is-dragging');
-      if (track.hasPointerCapture(e.pointerId)) {
-        track.releasePointerCapture(e.pointerId);
+      if (track.hasPointerCapture(pointerId)) {
+        track.releasePointerCapture(pointerId);
       }
-      scrollToIndex(getClosestIndex());
+
+      const projected = pos + dragVelocity * 0.14;
+      velocity = dragVelocity;
+      goTo(Math.round(projected));
     }
   };
 
@@ -256,49 +379,53 @@ function setupCarousel(container) {
     if (clickedIndex !== -1 && clickedIndex !== activeIndex) {
       e.preventDefault();
       e.stopPropagation();
-      scrollToIndex(clickedIndex);
+      const delta = shortestDelta(clickedIndex, Math.round(targetPos));
+      goTo(Math.round(targetPos) + delta);
     }
   };
 
-  // Recentre proprement lors d'un redimensionnement de fenêtre
   let resizeTimer = null;
   const onResize = () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => scrollToIndex(activeIndex, true), 120);
+    resizeTimer = setTimeout(measureLayout, 120);
   };
 
-  const dotsContainer = container.querySelector('.carousel__dots');
-
-  track.addEventListener('scroll', onScroll, { passive: true });
-  track.addEventListener('pointerdown', onPointerDown);
-  track.addEventListener('pointermove', onPointerMove);
-  track.addEventListener('pointerup', onPointerUp);
-  track.addEventListener('pointercancel', onPointerUp);
-  track.addEventListener('dragstart', onDragStart);
-  track.addEventListener('click', onTrackClick, true);
   prevBtn.addEventListener('click', onPrev);
   nextBtn.addEventListener('click', onNext);
   dotsContainer.addEventListener('click', onDotsClick);
   carouselEl.addEventListener('keydown', onKeyDown);
+  track.addEventListener('wheel', onWheel, { passive: false });
+  track.addEventListener('pointerdown', onPointerDown);
+  track.addEventListener('pointermove', onPointerMove);
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('dragstart', onDragStart);
+  track.addEventListener('click', onTrackClick, true);
   window.addEventListener('resize', onResize);
 
-  // Positionnement initial sur la première carte
-  scrollToIndex(0, true);
+  // Initialisation
+  setActiveUI(0);
+  measureLayout();
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(measureLayout);
+  }
 
   return () => {
-    if (scrollRaf !== null) cancelAnimationFrame(scrollRaf);
+    stopLoop();
+    clearTimeout(wheelSnapTimer);
     clearTimeout(resizeTimer);
-    track.removeEventListener('scroll', onScroll);
-    track.removeEventListener('pointerdown', onPointerDown);
-    track.removeEventListener('pointermove', onPointerMove);
-    track.removeEventListener('pointerup', onPointerUp);
-    track.removeEventListener('pointercancel', onPointerUp);
-    track.removeEventListener('dragstart', onDragStart);
-    track.removeEventListener('click', onTrackClick, true);
     prevBtn.removeEventListener('click', onPrev);
     nextBtn.removeEventListener('click', onNext);
     dotsContainer.removeEventListener('click', onDotsClick);
     carouselEl.removeEventListener('keydown', onKeyDown);
+    track.removeEventListener('wheel', onWheel);
+    track.removeEventListener('pointerdown', onPointerDown);
+    track.removeEventListener('pointermove', onPointerMove);
+    track.removeEventListener('pointerup', endDrag);
+    track.removeEventListener('pointercancel', endDrag);
+    track.removeEventListener('dragstart', onDragStart);
+    track.removeEventListener('click', onTrackClick, true);
     window.removeEventListener('resize', onResize);
   };
 }
