@@ -26,10 +26,6 @@ export const projectsData = [
       }
     ],
 
-    externalLinks: [
-      { label: "Dépôt GitHub", url: "https://github.com/..." }
-    ],
-
     sections: [
       {
         title: "Pourquoi quitter PRTG ?",
