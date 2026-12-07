@@ -34,22 +34,9 @@ export function renderProjectsShowcase(container, projects) {
     return;
   }
 
-  // Plus de 4 projets : carrousel circulaire infini
+// Plus de 4 projets : carrousel circulaire infini
   container.innerHTML = `
     <div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Carrousel des projets" tabindex="0">
-      <div class="carousel__viewport">
-        <div class="carousel__track" id="carousel-track">
-          ${projects
-            .map(
-              (p, i) => `
-              <div class="carousel__slide" role="group" aria-roledescription="diapositive" aria-label="${i + 1} sur ${projects.length}">
-                ${createProjectCardHTML(p)}
-              </div>`
-            )
-            .join('')}
-        </div>
-      </div>
-
       <div class="carousel__controls">
         <span class="carousel__counter" id="carousel-counter" aria-live="polite"></span>
 
@@ -80,6 +67,19 @@ export function renderProjectsShowcase(container, projects) {
               <polyline points="9 18 15 12 9 6"/>
             </svg>
           </button>
+        </div>
+      </div>
+
+      <div class="carousel__viewport">
+        <div class="carousel__track" id="carousel-track">
+          ${projects
+            .map(
+              (p, i) => `
+              <div class="carousel__slide" role="group" aria-roledescription="diapositive" aria-label="${i + 1} sur ${projects.length}">
+                ${createProjectCardHTML(p)}
+              </div>`
+            )
+            .join('')}
         </div>
       </div>
     </div>
