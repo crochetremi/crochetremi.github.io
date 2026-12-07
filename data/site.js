@@ -1,5 +1,5 @@
 export const siteData = {
-  fullName: 'Rémi Crochet',
+  fullName: 'Rémi Crochet.',
   role: ' Étudiant en troisième année de BUT Informatique - Alternant chez Hochland France',
   avatar: './assets/avatar-placeholder.svg',
   avatarAlt: 'Portrait de Rémi Crochet',
