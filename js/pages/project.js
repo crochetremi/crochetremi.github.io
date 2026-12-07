@@ -400,4 +400,8 @@ function renderProjectDetail() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', renderProjectDetail);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderProjectDetail);
+} else {
+  renderProjectDetail();
+}

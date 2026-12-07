@@ -17,7 +17,6 @@ export const projectsData = [
     duration: "En cours",
     lead: "Remplacement complet d'une supervision PRTG vieillissante par Zabbix 8, piloté automatiquement depuis NetBox pour supprimer la double saisie et fiabiliser l'exploitation.",
 
-    // Exemple de bouton PDF (à adapter ou à déplacer sur ton projet de stage) :
     documents: [
       {
         label: "Télécharger le rapport (PDF)",
@@ -86,6 +85,31 @@ export const projectsData = [
     ],
 
     tags: ["Zabbix 8", "NetBox", "Python", "SNMPv3", "API REST", "HPE iLO 6", "VMware ESXi"]
+  },
+  {
+    id: "lab-infra-securite",
+    title: "Conception d'un Laboratoire d'Infrastructure & Sécurité",
+    category: "Infrastructure & Réseau",
+    isoDate: "2026-07-15",
+    displayDate: "15/07/2026",
+    featured: true,
+    image: "./assets/hochland.jpg",
+    imageAlt: "Logo Hochland",
+    description: "Déploiement de A à Z d'un environnement de test isolé : réseau collapsed-core Aruba...",
+    link: "./project.html?id=lab-infra-securite",
+    linkLabel: "Détails sur demande",
+    context: "Mise en place d'une maquette représentative du réseau de production pour valider les mises à jour de firmware, la segmentation réseau et les scénarios de PRA sans risque pour la production.",
+    objectives: [
+      "Concevoir une topologie réseau collapsed-core sous Aruba AOS-CX.",
+      "Isoler les flux d'administration, de production et de test par VLAN et ACL.",
+      "Tester les procédures de bascule et de haute disponibilité."
+    ],
+    details: [
+      "Configuration des switches Aruba AOS-CX (VLANs, agrégation LACP, Spanning Tree, routage inter-VLAN).",
+      "Déploiement d'hôtes ESXi de test et intégration vCenter.",
+      "Rédaction de la documentation d'architecture et des procédures d'exploitation."
+    ],
+    tags: ["Aruba AOS-CX", "VLAN / Routing", "VMware ESXi", "Sécurité Réseau"]
   },
   {
     id: "migration-clients-legers-leafos",
