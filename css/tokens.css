@@ -51,39 +51,50 @@
   --duration-fast: 180ms;
   --duration-normal: 260ms;
 }
-
 /* ==========================================================================
    4. VARIABLES SÉMANTIQUES — THÈME CLAIR
    ========================================================================== */
 :root,
 :root[data-theme="light"] {
-  --bg: var(--palette-cream);
-  --surface: color-mix(in srgb, var(--palette-cream) 45%, white 55%);
-  --surface-elevated: color-mix(in srgb, var(--palette-cream) 86%, var(--palette-sage) 14%);
+  /* Fond froid très léger dans l'ADN bleu Hochland : fait ressortir les cartes blanches */
+  --bg: color-mix(in srgb, var(--palette-sage) 8%, #f8fafd 92%);
+  --surface: #ffffff;
+  --surface-elevated: #f3f6fb;
 
-  --surface-glass: color-mix(in srgb, white 72%, transparent);
-  --surface-glass-fallback: color-mix(in srgb, var(--palette-cream) 94%, white 6%);
+  --surface-glass: rgba(255, 255, 255, 0.80);
+  --surface-glass-fallback: rgba(255, 255, 255, 0.95);
   --glass-border: color-mix(in srgb, var(--palette-forest) 12%, transparent);
-  --glass-border-hover: color-mix(in srgb, var(--palette-forest) 24%, transparent);
-  --glass-highlight: color-mix(in srgb, white 85%, transparent);
-  --glass-shadow: 0 10px 28px -10px color-mix(in srgb, var(--palette-midnight) 12%, transparent);
+  --glass-border-hover: color-mix(in srgb, var(--palette-forest) 26%, transparent);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-shadow:
+    0 10px 28px -10px rgba(10, 22, 44, 0.09),
+    0 2px 6px -2px rgba(10, 22, 44, 0.04);
 
   --text: var(--palette-midnight);
-  --text-muted: color-mix(in srgb, var(--palette-forest) 78%, var(--palette-green) 22%);
-  --border: color-mix(in srgb, var(--palette-forest) 14%, transparent);
+  --text-muted: #4a5c7a;
+  --border: color-mix(in srgb, var(--palette-forest) 12%, transparent);
 
   --accent: var(--palette-terracotta);
   --accent-hover: color-mix(in srgb, var(--palette-terracotta) 85%, var(--palette-midnight) 15%);
-  --accent-text: color-mix(in srgb, var(--palette-terracotta) 88%, var(--palette-midnight) 12%);
+  --accent-text: color-mix(in srgb, var(--palette-terracotta) 90%, var(--palette-midnight) 10%);
   --on-accent: var(--palette-cream);
 
+  /* Voile clair progressif : laisse deviner le motif géométrique et fond sans coupure dans --bg */
   --hero-overlay: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--palette-midnight) 45%, transparent),
-    color-mix(in srgb, var(--palette-midnight) 78%, transparent)
+    color-mix(in srgb, var(--bg) 76%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 92%, transparent) 68%,
+    var(--bg) 100%
   );
-  --hero-text: var(--palette-cream);
-  --hero-text-muted: color-mix(in srgb, var(--palette-cream) 78%, var(--palette-sage) 22%);
+  --hero-text: var(--palette-midnight);
+  --hero-text-muted: #4a5c7a;
+
+  /* Ombre discrète en bas des visuels (supprime le brouillard blanc) */
+  --media-scrim: linear-gradient(
+    to top,
+    rgba(10, 22, 44, 0.14) 0%,
+    transparent 32%
+  );
 
   --card-bg: #ffffff;
   --text-color: var(--palette-midnight);
@@ -120,4 +131,10 @@
   );
   --hero-text: var(--palette-cream);
   --hero-text-muted: color-mix(in srgb, var(--palette-cream) 72%, var(--palette-sage) 28%);
+
+  --media-scrim: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--bg) 42%, transparent) 0%,
+    transparent 42%
+  );
 }
