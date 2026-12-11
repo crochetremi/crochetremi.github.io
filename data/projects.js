@@ -86,7 +86,7 @@ export const projectsData = [
     isoDate: "2026-08-28",
     displayDate: "28/08/2026",
     featured: true,
-    image: "./assets/leafos.jpg",
+    image: "./assets/leafos.png",
     imageAlt: "Logo LeafOS",
     description: "Pilotage de la décision de solution de clients légers",
     link: "./project.html?id=id-projet-2",
