@@ -97,67 +97,62 @@ export const projectsData = [
     duration: "Terminée",
     lead: "Pendant la période estivale, j'ai été chargé de mener l'évaluation des différentes solutions de clients légers, à déployer sur les terminaux de production de l'usine.",
 
-    documents: [
-      {
-        label: "Télécharger le rapport (PDF)",
-        url: "./assets/docs/document.pdf"
-      }
-    ],
+    documents: [],
 
     sections: [
       {
-        title: "Titre de la section 1",
+        title: "Contexte et besoin",
         paragraphs: `
-          Paragraphe 1 de la section 1.
+          En production, le parc de terminaux légers de l'usine reposait jusqu'ici sur Stratodesk. Afin de préparer le renouvellement et la modernisation de ces postes industriels, le service informatique souhaitait évaluer les alternatives du marché pour disposer d'une solution plus pérenne, simple à administrer et adaptée aux contraintes de l'atelier.
 
-          Paragraphe 2 de la section 1.
+          Ma mission a consisté à piloter cette phase d'essais de bout en bout afin d'apporter une recommandation technique objective pour la décision finale.
         `
       },
       {
-        title: "Titre de la section 2",
+        title: "Solutions évaluées",
         paragraphs: `
-          Paragraphe 1 de la section 2.
+          Pour comparer efficacement les approches disponibles face à l'existant Stratodesk, trois solutions concurrentes ont été installées et testées dans des conditions proches de la production : 10ZiG, ZeeTim et NComputing LeafOS.
 
-          Paragraphe 2 de la section 2.
+          L'évaluation a porté sur des critères concrets d'exploitation : compatibilité avec le matériel existant, stabilité des sessions distantes, facilité de prise en main de la console d'administration centralisée et rapport fonctionnalités/coût.
         `,
         callout: {
-          title: "Titre de l'encadré",
-          text: "Texte de l'encadré."
+          title: "Choix retenu",
+          text: "À l'issue du comparatif entre 10ZiG, ZeeTim et LeafOS pour remplacer Stratodesk, c'est LeafOS (NComputing) qui a été retenu comme solution cible pour le parc de l'usine."
         }
       },
       {
-        title: "Titre de la section 3",
-        paragraphs: "Texte d'introduction des étapes.",
+        title: "Démarche d'évaluation",
+        paragraphs: "Les essais ont été structurés en quatre étapes pour garantir une comparaison équitable entre les solutions :",
         steps: [
           {
-            title: "Titre étape 1",
-            text: "Description de l'étape 1."
+            title: "Cadrage des critères de sélection",
+            text: "Définition des exigences techniques et opérationnelles à partir des retours d'usage de Stratodesk en atelier (stabilité, démarrage, gestion des périphériques et administration)."
           },
           {
-            title: "Titre étape 2",
-            text: "Description de l'étape 2."
+            title: "Déploiement des environnements de test",
+            text: "Installation et configuration successive de 10ZiG, ZeeTim et LeafOS sur des postes de test, avec mise en place de leurs consoles de gestion respectives."
           },
           {
-            title: "Titre étape 3",
-            text: "Description de l'étape 3."
+            title: "Tests fonctionnels et comparaison",
+            text: "Vérification de la reconversion du matériel existant, de la qualité des sessions distantes, de la facilité de déploiement des profils et de la maintenance au quotidien."
           },
           {
-            title: "Titre étape 4",
-            text: "Description de l'étape 4."
+            title: "Restitution et validation du choix",
+            text: "Synthèse des points forts et limites de chaque solution auprès de l'équipe informatique, aboutissant à la validation de LeafOS."
           }
         ]
       },
       {
-        title: "Titre de la section 4",
+        title: "Bilan",
         paragraphs: `
-          Paragraphe 1 de la section 4.
+          Cette étude comparative a permis d'éclairer la sortie de Stratodesk sur des éléments vérifiés en conditions réelles plutôt que sur de simples fiches techniques.
 
-          Paragraphe 2 de la section 4.
+          La sélection de LeafOS pose désormais une base claire pour engager la migration progressive des terminaux légers de production et centraliser leur administration.
         `
       }
     ],
 
-    tags: ["Tag 1", "Tag 2", "Tag 3"]
+    tags: ["LeafOS", "Stratodesk", "10ZiG", "ZeeTim", "Clients légers", "Benchmark"]
   },
   {
     id: "id-projet-3",
