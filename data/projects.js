@@ -257,66 +257,61 @@ export const projectsData = [
     duration: "En cours",
     lead: "Je prenais des notes pour mon cours de droit, et je perdais trop de temps à remettre la mise en page au propre alors pourquoi pas l'automatiser ? ",
 
-    documents: [
-      {
-        label: "Télécharger le rapport (PDF)",
-        url: "./assets/docs/document.pdf"
-      }
-    ],
+    documents: [],
 
     sections: [
       {
-        title: "Titre de la section 1",
+        title: "Le constat de départ",
         paragraphs: `
-          Paragraphe 1 de la section 1.
+          Prendre des notes en cours magistral oblige à taper vite, au détriment de la mise en forme. Une fois le cours terminé, remettre au propre la hiérarchie des titres, harmoniser les couleurs et mettre en valeur les articles de loi ou la jurisprudence dans Word devient vite une tâche répétitive et chronophage.
 
-          Paragraphe 2 de la section 1.
+          L'objectif de ce projet personnel était de créer un outil simple : coller un texte brut, laisser l'application analyser sa structure, et obtenir directement un document .docx propre et prêt à réviser.
         `
       },
       {
-        title: "Titre de la section 2",
+        title: "Approche et architecture",
         paragraphs: `
-          Paragraphe 1 de la section 2.
+          L'application fonctionne entièrement côté client dans le navigateur, sans serveur ni base de données, ce qui garantit une utilisation instantanée et confidentielle. L'interface est pensée en deux temps : un espace de configuration (apparence, en-tête, légende, saisie et styles par niveau) et un aperçu en direct du rendu final.
 
-          Paragraphe 2 de la section 2.
+          Un moteur d'analyse basé sur des expressions régulières détecte automatiquement la hiérarchie du cours à partir de sa numérotation, ainsi que les références juridiques (articles et jurisprudence) lorsque l'option est activée.
         `,
         callout: {
-          title: "Titre de l'encadré",
-          text: "Texte de l'encadré."
+          title: "Détection automatique",
+          text: "Six niveaux hiérarchiques sont reconnus et stylisés indépendamment : Thème, Chapitre, Sections, Sous-sections, Points de détail et Citations / Lois."
         }
       },
       {
-        title: "Titre de la section 3",
-        paragraphs: "Texte d'introduction des étapes.",
+        title: "Fonctionnalités clés",
+        paragraphs: "Le générateur couvre toute la chaîne de mise en forme, de la saisie brute jusqu'à l'export Word :",
         steps: [
           {
-            title: "Titre étape 1",
-            text: "Description de l'étape 1."
+            title: "Apparence et en-tête du document",
+            text: "Sélection d'une palette de couleurs et d'une police d'écriture (ex. Garamond), ajout du titre principal, du sous-titre, des modalités (examen, code à prévoir) et d'une légende optionnelle en début de document avec fond et bordures personnalisables."
           },
           {
-            title: "Titre étape 2",
-            text: "Description de l'étape 2."
+            title: "Analyse automatique du texte brut",
+            text: "Zone de saisie avec compteur de mots, détection automatique des niveaux de titres à partir de la numérotation et option de reconnaissance des articles de loi et de la jurisprudence."
           },
           {
-            title: "Titre étape 3",
-            text: "Description de l'étape 3."
+            title: "Personnalisation fine par niveau",
+            text: "Réglage individuel de la couleur, de la taille de police, du gras et de l'italique pour chacun des six niveaux hiérarchiques."
           },
           {
-            title: "Titre étape 4",
-            text: "Description de l'étape 4."
+            title: "Aperçu en direct et export .docx",
+            text: "Prévisualisation en temps réel du document mis en forme dans le panneau latéral, puis génération et téléchargement direct du fichier Word (.docx)."
           }
         ]
       },
       {
-        title: "Titre de la section 4",
+        title: "Bilan et évolutions",
         paragraphs: `
-          Paragraphe 1 de la section 4.
+          L'outil permet de passer d'un bloc de notes brutes à un support de cours homogène et lisible en quelques secondes, sans retouche manuelle dans Word.
 
-          Paragraphe 2 de la section 4.
+          Le projet continue d'évoluer au fil des besoins réels : amélioration des règles de détection sur des plans complexes, ajout de nouvelles palettes et affinage du rendu de l'aperçu avant export.
         `
       }
     ],
 
-    tags: ["Tag 1", "Tag 2", "Tag 3"]
+    tags: ["HTML / CSS", "JavaScript", "Regex", "Génération .docx", "UX / UI"]
   }
 ];
