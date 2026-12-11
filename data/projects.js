@@ -248,7 +248,7 @@ export const projectsData = [
     featured: true,
     image: "./assets/microsoft-word.svg",
     imageAlt: "Logo Microsoft Word",
-    description: "Application web permettant de générer documents Word à partir de texte brut",
+    description: "Application web permettant de générer des documents Word à partir de texte brut",
     link: "./project.html?id=id-projet-4",
     linkLabel: "Détails sur demande",
 
