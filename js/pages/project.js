@@ -95,9 +95,13 @@ function renderHeaderActions(project) {
   const linksHTML = links
     .map(
       (item) => `
-      <a href="${escapeHTML(item.url)}" class="project-hero__ext" target="_blank" rel="noopener noreferrer">
+      <a href="${escapeHTML(item.url)}" class="btn-primary project-hero__btn" target="_blank" rel="noopener noreferrer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
         <span>${escapeHTML(item.label)}</span>
-        <span aria-hidden="true">↗</span>
       </a>`
     )
     .join('');
