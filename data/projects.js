@@ -248,6 +248,12 @@ export const projectsData = [
     lead: "Je prenais des notes pour mon cours de droit, et je perdais trop de temps à remettre la mise en page au propre alors pourquoi pas l'automatiser ? ",
 
     documents: [],
+    externalLinks: [
+      {
+        label: "Accéder à l'application",
+        url: "https://docx-generator.remicrochet.fr/"
+      }
+    ],
 
     sections: [
       {
