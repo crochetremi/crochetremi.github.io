@@ -15,7 +15,7 @@ export const projectsData = [
     organization: "Hochland France",
     role: "Alternant Administrateur Systèmes et Réseaux",
     duration: "En cours",
-    lead: "Dans le cadre de mon alternance, je pilote en tant que chef de projet la migration de la supervision historique PRTG vers une architecture centralisée sous Zabbix 8, couplée au référentiel NetBox.",
+    lead: "Dans le cadre de mon alternance, je pilote en tant que chef de projet la migration de la supervision PRTG vers une architecture centralisée sous Zabbix, couplée au référentiel NetBox.",
 
     documents: [],
 
@@ -23,7 +23,7 @@ export const projectsData = [
       {
         title: "Contexte et enjeux",
         paragraphs: `
-          Pour remplacer l'outil historique PRTG dont l'arrêt définitif est fixé au 5 janvier 2027, le service informatique a engagé la refonte complète de sa supervision autour de Zabbix 8. L'objectif est de disposer d'une plateforme centralisée et fiable pour suivre la disponibilité (uptime), les performances (CPU, RAM, disque, bande passante) et l'état des composants critiques de l'infrastructure.
+          Pour remplacer l'outil PRTG dont l'arrêt définitif est fixé au 5 janvier 2027, le service informatique a engagé la refonte complète de sa supervision autour de Zabbix. L'objectif est de disposer d'une plateforme centralisée et fiable pour suivre la disponibilité (uptime), les performances (CPU, RAM, disque, bande passante) et l'état des composants critiques de l'infrastructure.
 
           Consacrant environ 80 % de mon temps en entreprise à cette mission, j'assure le pilotage du projet de bout en bout : organisation des réunions d'avancement, choix d'architecture, déploiement technique et préparation de la bascule en production.
         `
@@ -31,7 +31,7 @@ export const projectsData = [
       {
         title: "Architecture et synchronisation NetBox",
         paragraphs: `
-          Plutôt que de déclarer manuellement chaque équipement dans l'outil de supervision, l'architecture s'appuie sur le couplage entre NetBox et Zabbix 8 via le plugin nbxsync. Cette intégration permet de superviser l'ensemble du parc (switches, serveurs physiques, machines virtuelles, caméras et centrales d'accès IoT) à partir d'une base unique et maintenue à jour.
+          Plutôt que de déclarer manuellement chaque équipement dans l'outil de supervision, l'architecture s'appuie sur le couplage entre NetBox et Zabbix via le plugin nbxsync. Cette intégration permet de superviser l'ensemble du parc (switches, serveurs physiques, machines virtuelles, caméras et centrales d'accès IoT) à partir d'une base unique et maintenue à jour.
 
           La chaîne de supervision intègre également Opsgenie afin d'assurer l'escalade des incidents critiques vers l'astreinte en cas d'atteinte au maintien en conditions opérationnelles (MCO).
         `,
@@ -72,7 +72,7 @@ export const projectsData = [
       }
     ],
 
-    tags: ["Zabbix 8", "NetBox", "nbxsync", "PRTG", "Opsgenie", "Supervision", "MCO"]
+    tags: ["Zabbix", "NetBox", "nbxsync", "PRTG", "Opsgenie", "Supervision", "MCO"]
   },
   {
     id: "id-projet-2",
