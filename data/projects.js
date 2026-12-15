@@ -15,70 +15,65 @@ export const projectsData = [
     organization: "Hochland France",
     role: "Alternant Administrateur Systèmes et Réseaux",
     duration: "En cours",
-    lead: "Texte d'introduction / accroche du projet.",
+    lead: "Dans le cadre de mon alternance, je pilote en tant que chef de projet la migration de la supervision historique PRTG vers une architecture centralisée sous Zabbix 8, couplée au référentiel NetBox.",
 
-    documents: [
-      {
-        label: "Télécharger le rapport (PDF)",
-        url: "./assets/docs/document.pdf"
-      }
-    ],
+    documents: [],
 
     sections: [
       {
-        title: "Titre de la section 1",
+        title: "Contexte et enjeux",
         paragraphs: `
-          Paragraphe 1 de la section 1.
+          Pour remplacer l'outil historique PRTG dont l'arrêt définitif est fixé au 5 janvier 2027, le service informatique a engagé la refonte complète de sa supervision autour de Zabbix 8. L'objectif est de disposer d'une plateforme centralisée et fiable pour suivre la disponibilité (uptime), les performances (CPU, RAM, disque, bande passante) et l'état des composants critiques de l'infrastructure.
 
-          Paragraphe 2 de la section 1.
+          Consacrant environ 80 % de mon temps en entreprise à cette mission, j'assure le pilotage du projet de bout en bout : organisation des réunions d'avancement, choix d'architecture, déploiement technique et préparation de la bascule en production.
         `
       },
       {
-        title: "Titre de la section 2",
+        title: "Architecture et synchronisation NetBox",
         paragraphs: `
-          Paragraphe 1 de la section 2.
+          Plutôt que de déclarer manuellement chaque équipement dans l'outil de supervision, l'architecture s'appuie sur le couplage entre NetBox et Zabbix 8 via le plugin nbxsync. Cette intégration permet de superviser l'ensemble du parc (switches, serveurs physiques, machines virtuelles, caméras et centrales d'accès IoT) à partir d'une base unique et maintenue à jour.
 
-          Paragraphe 2 de la section 2.
+          La chaîne de supervision intègre également Opsgenie afin d'assurer l'escalade des incidents critiques vers l'astreinte en cas d'atteinte au maintien en conditions opérationnelles (MCO).
         `,
         callout: {
-          title: "Titre de l'encadré",
-          text: "Texte de l'encadré."
+          title: "Source de vérité unique",
+          text: "NetBox fait office de référentiel central de l'infrastructure : tout équipement documenté y est automatiquement pris en charge par Zabbix via nbxsync, limitant ainsi la double saisie, les oublis et les écarts entre l'inventaire et la supervision réelle."
         }
       },
       {
-        title: "Titre de la section 3",
-        paragraphs: "Texte d'introduction des étapes.",
+        title: "Démarche de déploiement",
+        paragraphs: "Le projet est mené de manière itérative en quatre étapes clés pour sécuriser l'arrêt de PRTG :",
         steps: [
           {
-            title: "Titre étape 1",
-            text: "Description de l'étape 1."
+            title: "Structuration des données et cadrage",
+            text: "Définition des conventions de nommage, des groupes et des étiquettes dans NetBox, ainsi que de la logique des alertes et des niveaux de gravité lors de points réguliers avec mon maître d'apprentissage."
           },
           {
-            title: "Titre étape 2",
-            text: "Description de l'étape 2."
+            title: "Synchronisation et intégration par familles",
+            text: "Mise en place du connecteur nbxsync et déploiement progressif de la supervision par grandes familles d'équipements (réseau, serveurs physiques, virtualisation et parc IoT)."
           },
           {
-            title: "Titre étape 3",
-            text: "Description de l'étape 3."
+            title: "Configuration des alertes et liaison Opsgenie",
+            text: "Paramétrage des seuils et déclencheurs pour limiter les faux positifs, définition des règles d'escalade et interconnexion avec Opsgenie pour notifier l'astreinte sur les alertes critiques."
           },
           {
-            title: "Titre étape 4",
-            text: "Description de l'étape 4."
+            title: "Dashboards, documentation et bascule",
+            text: "Conception des tableaux de bord pour les écrans dédiés du service, rédaction de la documentation technique, formation de l'équipe et bascule finale prévue le 5 janvier 2027."
           }
         ]
       },
       {
-        title: "Titre de la section 4",
+        title: "Avancement et perspectives",
         paragraphs: `
-          Paragraphe 1 de la section 4.
+          Le socle d'inventaire synchronisé et la collecte des métriques principales sont en place sur les différentes familles d'équipements, avec une amélioration continue des modèles et des seuils au fil des retours de l'équipe.
 
-          Paragraphe 2 de la section 4.
+          À l'approche du go live du 5 janvier 2027, les efforts se concentrent sur l'affinage des déclencheurs d'alerte, la finalisation de l'escalade Opsgenie et la mise en service des dashboards d'exploitation afin de garantir une transition transparente à l'extinction de PRTG.
         `
       }
     ],
 
-    tags: ["Tag 1", "Tag 2", "Tag 3"]
-  },
+    tags: ["Zabbix 8", "NetBox", "nbxsync", "PRTG", "Opsgenie", "Supervision", "MCO"]
+  },,
   {
     id: "id-projet-2",
     title: "Essais de solutions de clients légers",
