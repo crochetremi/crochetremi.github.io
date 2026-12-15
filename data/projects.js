@@ -229,23 +229,23 @@ export const projectsData = [
 
     tags: ["Aruba 3810M", "VMware ESXi / vCenter", "SAN SAS", "Windows Server 2022", "WDS / MDT", "NPS / 802.1X", "OPNsense"]
   },
-  {
+{
     id: "id-projet-4",
-    title: "Générateur de documents Word",
+    title: "Générateur de documents Word pour cours de droit",
     category: "Site internet",
     isoDate: "2026-11-01",
     displayDate: "01/11/2026",
     featured: true,
     image: "./assets/microsoft-word.svg",
     imageAlt: "Logo Microsoft Word",
-    description: "Application web permettant de générer des documents Word à partir de texte brut",
+    description: "Application web qui transforme des notes brutes de cours de droit en documents Word structurés",
     link: "./project.html?id=id-projet-4",
     linkLabel: "Détails sur demande",
 
     organization: "Projet personnel",
     role: "Étudiant",
     duration: "En cours",
-    lead: "Je prenais des notes pour mon cours de droit, et je perdais trop de temps à remettre la mise en page au propre alors pourquoi pas l'automatiser ? ",
+    lead: "Un side project né à la maison : ma copine, étudiante en droit, perdait un temps fou à mettre ses cours en page sous Word. Étudiant en informatique, j'ai développé un petit outil web pour automatiser tout ça à partir d'un simple copier-coller.",
 
     documents: [],
     externalLinks: [
@@ -257,57 +257,47 @@ export const projectsData = [
 
     sections: [
       {
-        title: "Le constat de départ",
+        title: "Pourquoi ce projet ?",
         paragraphs: `
-          Prendre des notes en cours magistral oblige à taper vite, au détriment de la mise en forme. Une fois le cours terminé, remettre au propre la hiérarchie des titres, harmoniser les couleurs et mettre en valeur les articles de loi ou la jurisprudence dans Word devient vite une tâche répétitive et chronophage.
+          Tout est parti d'un constat très concret : en droit, prendre des notes en amphi oblige à taper vite, puis à passer des heures sous Word à hiérarchiser le plan, harmoniser les couleurs et mettre en valeur les articles de loi ou les arrêts de jurisprudence. Autant de temps perdu sur de la mise en forme au lieu de réviser.
 
-          L'objectif de ce projet personnel était de créer un outil simple : coller un texte brut, laisser l'application analyser sa structure, et obtenir directement un document .docx propre et prêt à réviser.
+          Le projet s'est donc construit à deux : elle apporte le regard d'utilisatrice sur ce qui compte vraiment dans un cours de droit, et je m'occupe de la partie technique. L'objectif reste volontairement simple : coller un cours brut et récupérer en quelques secondes un fichier .docx propre et prêt à réviser.
         `
       },
       {
-        title: "Approche et architecture",
+        title: "Fonctionnement",
         paragraphs: `
-          L'application fonctionne entièrement côté client dans le navigateur, sans serveur ni base de données, ce qui garantit une utilisation instantanée et confidentielle. L'interface est pensée en deux temps : un espace de configuration (apparence, en-tête, légende, saisie et styles par niveau) et un aperçu en direct du rendu final.
-
-          Un moteur d'analyse basé sur des expressions régulières détecte automatiquement la hiérarchie du cours à partir de sa numérotation, ainsi que les références juridiques (articles et jurisprudence) lorsque l'option est activée.
+          L'application reste volontairement légère et tourne entièrement dans le navigateur (HTML, CSS et JavaScript modulaires, sans serveur ni base de données). Elle associe un parser basé sur des expressions régulières, taillé pour la structure des plans juridiques, à une librairie de génération de fichiers Word.
         `,
         callout: {
-          title: "Détection automatique",
-          text: "Six niveaux hiérarchiques sont reconnus et stylisés indépendamment : Thème, Chapitre, Sections, Sous-sections, Points de détail et Citations / Lois."
-        }
-      },
-      {
-        title: "Fonctionnalités clés",
-        paragraphs: "Le générateur couvre toute la chaîne de mise en forme, de la saisie brute jusqu'à l'export Word :",
+          title: "Spécialisé pour le droit",
+          text: "Six niveaux hiérarchiques sont détectés automatiquement (Thème, Chapitre, Sections, Sous-sections, Points de détail), ainsi que les références juridiques (articles de loi et jurisprudence)."
+        },
         steps: [
           {
-            title: "Apparence et en-tête du document",
-            text: "Sélection d'une palette de couleurs et d'une police d'écriture (ex. Garamond), ajout du titre principal, du sous-titre, des modalités (examen, code à prévoir) et d'une légende optionnelle en début de document avec fond et bordures personnalisables."
+            title: "Personnalisation du style",
+            text: "Choix d'une palette de couleurs, d'une police (ex. Garamond), d'un en-tête de cours et d'une légende optionnelle, avec réglage fin par niveau."
           },
           {
-            title: "Analyse automatique du texte brut",
-            text: "Zone de saisie avec compteur de mots, détection automatique des niveaux de titres à partir de la numérotation et option de reconnaissance des articles de loi et de la jurisprudence."
-          },
-          {
-            title: "Personnalisation fine par niveau",
-            text: "Réglage individuel de la couleur, de la taille de police, du gras et de l'italique pour chacun des six niveaux hiérarchiques."
+            title: "Analyse du texte brut",
+            text: "Détection automatique du plan à partir de la numérotation et mise en valeur des articles de loi et arrêts dès le collage du cours."
           },
           {
             title: "Aperçu en direct et export .docx",
-            text: "Prévisualisation en temps réel du document mis en forme dans le panneau latéral, puis génération et téléchargement direct du fichier Word (.docx)."
+            text: "Prévisualisation immédiate du rendu dans le navigateur, puis téléchargement direct du document Word prêt à être imprimé ou partagé."
           }
         ]
       },
       {
-        title: "Bilan et évolutions",
+        title: "Évolutions",
         paragraphs: `
-          L'outil permet de passer d'un bloc de notes brutes à un support de cours homogène et lisible en quelques secondes, sans retouche manuelle dans Word.
+          Sans prétendre remplacer un traitement de texte complet, l'outil remplit exactement son rôle : supprimer la corvée de mise en page sur les cours de droit.
 
-          Le projet continue d'évoluer au fil des besoins réels : amélioration des règles de détection sur des plans complexes, ajout de nouvelles palettes et affinage du rendu de l'aperçu avant export.
+          C'est un projet personnel vivant qui s'améliore au fil des semestres et des retours d'utilisation réels, principalement pour affiner les règles de parsing sur des plans complexes et ajouter de nouvelles palettes.
         `
       }
     ],
 
-    tags: ["HTML / CSS", "JavaScript", "Regex", "Génération .docx", "UX / UI"]
+    tags: ["HTML / CSS", "JavaScript", "Regex", "Génération .docx", "Droit"]
   }
 ];
