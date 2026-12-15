@@ -73,7 +73,7 @@ export const projectsData = [
     ],
 
     tags: ["Zabbix 8", "NetBox", "nbxsync", "PRTG", "Opsgenie", "Supervision", "MCO"]
-  },,
+  },
   {
     id: "id-projet-2",
     title: "Essais de solutions de clients légers",
