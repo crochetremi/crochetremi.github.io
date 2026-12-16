@@ -7,22 +7,22 @@ export const cvData = {
     {
       period: '09/2026 — Présent',
       role: 'Alternant en Administration Systèmes et Réseaux',
-      organization: 'Henri Hutin - Groupe Hochland',
+      organization: 'Hochland France - Henri Hutin',
       location: 'Dieue-sur-Meuse, France',
-      logo: "/assets/hochland.jpg",
+      logo: "/assets/hochland-logo.jpg",
       description: 'Pilotage de la refonte globale de la supervision (migration PRTG vers Zabbix couplée à NetBox/nbxsync) avec définition des seuils critiques, escalades d’astreinte et dashboards. Support N1/N2 (AD, ClearPass, Azure, GLPI/Jira) et projets d’infrastructure (migration clients légers vers LeafOS, stack ELK, simulation GNS3).'
     },
     {
       period: '07/2026 — 08/2026',
       role: 'Technicien Informatique (CDD)',
-      organization: 'Henri Hutin - Groupe Hochland',
+      organization: 'Hochland France - Henri Hutin',
       location: 'Dieue-sur-Meuse, France',
       description: 'Maintien en condition opérationnelle des équipements bureautiques et industriels sur lignes de production (terminaux MES XTIME, sondes JRI MySirius) et déploiement SCCM. Benchmark de solutions clients légers (10ZiG vs LeafOS), maintenance réseau/Wi-Fi et échanges techniques en anglais avec les équipes internationales du groupe.'
     },
     {
-      period: '02/2026 — 07/2026',
+      period: '02/2026 — 04/2026',
       role: 'Stagiaire en Administration Systèmes et Réseaux',
-      organization: 'Henri Hutin - Groupe Hochland',
+      organization: 'Hochland France - Henri Hutin',
       location: 'Dieue-sur-Meuse, France',
       description: 'Conception et déploiement de A à Z d’un laboratoire d’essais isolé : architecture réseau collapsed-core (Aruba 3810M en stacking, VLANs, ACLs) et cluster VMware HA/vMotion sur stockage SAN. Implémentation des services Windows Server (AD, DNS, DHCP, déploiement PXE WDS/MDT) et sécurisation des flux via pare-feu OPNsense et 802.1X (RADIUS/NPS).'
     }
@@ -48,25 +48,69 @@ export const cvData = {
 
   skills: [
     {
-      category: 'Supervision, Logs & Documentation',
-      items: ['Zabbix 7 et 8', 'NetBox & nbxsync', 'PRTG', 'ELK & Graylog', 'Opsgenie', 'Confluence']
+      category: 'Supervision & Observabilité',
+      groups: [
+        {
+          label: 'Monitoring & Astreinte',
+          items: ['Zabbix 7/8', 'PRTG', 'Opsgenie']
+        },
+        {
+          label: 'Logs & Référentiel',
+          items: ['ELK', 'Graylog', 'NetBox', 'nbxsync']
+        }
+      ]
     },
     {
       category: 'Réseau & Sécurité',
-      items: ['Aruba (Switching & Wi-Fi)', 'Aruba ClearPass & 802.1X (RADIUS)', 'OPNsense & Check Point', 'Cisco', 'GNS3', 'NetDisco']
+      groups: [
+        {
+          label: 'Switching, Wi-Fi & NAC',
+          items: ['Aruba', 'ClearPass', '802.1X / RADIUS', 'Cisco']
+        },
+        {
+          label: 'Pare-feu & Outils',
+          items: ['OPNsense', 'Check Point', 'NetDisco', 'GNS3']
+        }
+      ]
     },
     {
-      category: 'Systèmes, Virtualisation & Cloud',
-      items: ['VMware vSphere (ESXi, vCenter, HA)', 'Windows Server & Active Directory', 'Microsoft Azure', 'Debian GNU/Linux', 'HPE & Stockage SAN']
+      category: 'Systèmes & Virtualisation',
+      groups: [
+        {
+          label: 'Virtualisation & Matériel',
+          items: ['VMware ESXi', 'vCenter / HA', 'Serveurs HPE', 'Stockage SAN']
+        },
+        {
+          label: 'OS & Cloud',
+          items: ['Windows Server', 'Active Directory', 'Debian Linux', 'Microsoft Azure']
+        }
+      ]
     },
     {
-      category: 'Déploiement, ITSM & Informatique Industrielle',
-      items: ['SCCM, WDS & MDT', 'Clients légers (LeafOS, Stratodesk, 10ZiG)', 'GLPI, Jira ITSM & Matrix42', 'MES GFOS XTIME & JRI MySirius', 'Frigate']
+      category: 'Poste de travail & Exploitation',
+      groups: [
+        {
+          label: 'Déploiement',
+          items: ['SCCM', 'WDS / MDT']
+        },
+        {
+          label: 'Clients légers',
+          items: ['LeafOS', 'Stratodesk', '10ZiG']
+        },
+        {
+          label: 'ITSM & Documentation',
+          items: ['GLPI', 'Jira ITSM', 'Matrix42', 'Confluence']
+        }
+      ]
+    },
+    {
+      category: 'Industriel & IoT',
+      groups: [
+        {
+          label: 'Production & Vidéo',
+          items: ['MES GFOS XTIME', 'JRI MySirius', 'Frigate']
+        }
+      ]
     }
   ],
-
-  languages: [
-    { name: 'Français', level: 'Langue maternelle' },
-    { name: 'Anglais', level: 'Professionnel (Cambridge B2)' }
-  ]
 };

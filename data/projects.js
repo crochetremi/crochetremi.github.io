@@ -85,7 +85,7 @@ export const projectsData = [
     imageAlt: "Logo LeafOS",
     description: "Pilotage de la décision de solution de clients légers",
     link: "./project.html?id=id-projet-2",
-    linkLabel: "Détails sur demande",
+    linkLabel: "Voir le projet",
 
     organization: "Hochland France",
     role: "Technicien Informatique",
@@ -160,7 +160,7 @@ export const projectsData = [
     imageAlt: "Logo Hochland",
     description: "Projet de mon stage de 2ème année de BUT Informatique",
     link: "./project.html?id=id-projet-3",
-    linkLabel: "Détails sur demande",
+    linkLabel: "Voir le projet",
 
     organization: "Hochland France",
     role: "Stagiaire Administrateur Systèmes et Réseaux",
@@ -240,7 +240,7 @@ export const projectsData = [
     imageAlt: "Logo Microsoft Word",
     description: "Application web qui transforme des notes brutes de cours de droit en documents Word structurés",
     link: "./project.html?id=id-projet-4",
-    linkLabel: "Détails sur demande",
+    linkLabel: "Voir le projet",
 
     organization: "Projet personnel",
     role: "Étudiant",

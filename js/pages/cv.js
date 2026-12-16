@@ -40,12 +40,19 @@ function renderCV(container, site, cv) {
     </article>
   `).join('');
 
-  const skillsHTML = cv.skills.map((group) => `
-    <div class="skills-group">
-      <h3 class="skills-group__title">${group.category}</h3>
-      <ul class="tag-list">
-        ${group.items.map((item) => `<li class="tag">${item}</li>`).join('')}
-      </ul>
+  const skillsHTML = cv.skills.map((domain) => `
+    <div class="skills-domain">
+      <h3 class="skills-domain__title">${domain.category}</h3>
+      <div class="skills-subgroups">
+        ${domain.groups.map((sub) => `
+          <div class="skills-subgroup">
+            ${sub.label ? `<p class="skills-subgroup__label">${sub.label}</p>` : ''}
+            <ul class="tag-list">
+              ${sub.items.map((item) => `<li class="tag">${item}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
     </div>
   `).join('');
 
@@ -91,7 +98,7 @@ function renderCV(container, site, cv) {
       <aside>
         <section class="cv-section glass-panel" aria-labelledby="skills-heading">
           <h2 id="skills-heading" class="cv-section__title">Compétences</h2>
-          ${skillsHTML}
+          <div class="skills-list">${skillsHTML}</div>
         </section>
 
         <section class="cv-section glass-panel" aria-labelledby="lang-heading">
