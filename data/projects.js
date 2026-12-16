@@ -307,7 +307,7 @@ export const projectsData = [
     isoDate: "2026-12-16",
     displayDate: "16/12/2026",
     featured: true,
-    image: "./assets/project-placeholder.svg",
+    image: "./assets/alternance.jpeg",
     imageAlt: "Aperçu du site dédié au rapport d'alternance",
     description: "Site web dédié proposant une version digitale de mon compte rendu d'alternance, en complément du rapport papier",
     link: "./project.html?id=id-projet-5",
