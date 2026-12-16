@@ -322,7 +322,7 @@ export const projectsData = [
     externalLinks: [
       {
         label: "Visiter le site dédié",
-        url: "https://alternance.remicrochet.fr/"
+        url: "https://alternance-but3.remicrochet.fr/"
       }
     ],
 
