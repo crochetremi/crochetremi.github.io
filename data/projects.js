@@ -156,7 +156,7 @@ export const projectsData = [
     isoDate: "2026-04-28",
     displayDate: "28/04/2026",
     featured: true,
-    image: "./assets/hochland.jpg",
+    image: "./assets/hochland.jpeg",
     imageAlt: "Logo Hochland",
     description: "Projet de mon stage de 2ème année de BUT Informatique",
     link: "./project.html?id=id-projet-3",
