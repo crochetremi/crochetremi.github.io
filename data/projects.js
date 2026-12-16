@@ -299,5 +299,76 @@ export const projectsData = [
     ],
 
     tags: ["HTML / CSS", "JavaScript", "Regex", "Génération .docx", "Droit"]
+  },
+  {
+    id: "id-projet-5",
+    title: "Rapport d'alternance en ligne",
+    category: "Site internet",
+    isoDate: "2026-12-16",
+    displayDate: "16/12/2026",
+    featured: true,
+    image: "./assets/project-placeholder.svg",
+    imageAlt: "Aperçu du site dédié au rapport d'alternance",
+    description: "Site web dédié proposant une version digitale de mon compte rendu d'alternance, en complément du rapport papier",
+    link: "./project.html?id=id-projet-5",
+    linkLabel: "Voir le projet",
+
+    organization: "Projet personnel",
+    role: "Alternant",
+    duration: "En cours",
+    lead: "Plutôt que de limiter mon compte rendu d'alternance à un document figé, j'ai conçu un site web dédié pour en proposer une version digitale accessible en ligne, en complément du rapport papier traditionnel.",
+
+    documents: [],
+    externalLinks: [
+      {
+        label: "Visiter le site dédié",
+        url: "https://alternance.remicrochet.fr/"
+      }
+    ],
+
+    sections: [
+      {
+        title: "Pourquoi une version digitale ?",
+        paragraphs: `
+          Un rapport d'alternance reste généralement cantonné à un format papier ou PDF consulté uniquement lors de l'évaluation, avant d'être rangé. Créer un site web dédié permet de sortir de ce cadre traditionnel pour proposer un support plus moderne, direct et agréable à parcourir depuis n'importe quel navigateur.
+
+          Cette démarche répond aussi à une volonté de présence sur internet : rendre mon parcours lisible et partageable auprès d'un public plus large — recruteurs, professionnels ou curieux — au-delà du seul cercle universitaire.
+        `
+      },
+      {
+        title: "Une approche pensée en complément du papier",
+        paragraphs: `
+          Le site ne remplace pas l'exercice académique classique : il le complète. L'idée est d'offrir une vitrine web claire pour découvrir l'alternance facilement, tout en conservant le sérieux et l'exhaustivité d'un rapport rédigé dans les règles.
+        `,
+        callout: {
+          title: "Deux supports complémentaires",
+          text: "Une version papier classique du rapport reste rédigée en parallèle et sera directement téléchargeable depuis le site dédié, laissant le choix entre consultation web et lecture traditionnelle."
+        },
+        steps: [
+          {
+            title: "Sortir du format traditionnel",
+            text: "Proposer une alternative web au rapport classique pour rendre le compte rendu plus vivant et immédiat à consulter."
+          },
+          {
+            title: "Toucher un plus grand public",
+            text: "Disposer d'un lien simple à partager sur un CV, un portfolio ou des profils professionnels pour valoriser l'expérience en ligne."
+          },
+          {
+            title: "Centraliser la version téléchargeable",
+            text: "Rendre le rapport papier accessible en téléchargement directement sur le site afin de réunir les deux formats au même endroit."
+          }
+        ]
+      },
+      {
+        title: "Un support évolutif",
+        paragraphs: `
+          Contrairement à un document figé une fois imprimé, cette version digitale accompagne l'avancement de l'année et s'enrichit progressivement jusqu'à la mise à disposition du rapport final.
+
+          Dans ce portfolio, ce site fait le lien entre la présentation de mes projets techniques pris séparément et une vue d'ensemble plus accessible de mon alternance.
+        `
+      }
+    ],
+
+    tags: ["HTML / CSS", "JavaScript", "Web", "Alternance", "UX / UI"]
   }
 ];
